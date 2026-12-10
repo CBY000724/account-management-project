@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>계정 수정</title>
+
+    <link rel="stylesheet" href="{% static 'account/style.css' %}">
+</head>
+<body>
+    <h1>계정 수정</h1>
+    <form action="{% url 'account:update' account.id %}" method="post">
+        {% csrf_token %}
+        <p>
+            <label>사이트 이름</label>
+            <input type="text" name="service_name" value="{{ account.service_name }}" required>
+        </p>
+        <p>
+            <label>아이디</label>
+            <input type="text" name="username" value="{{ account.username }}" required>
+        </p>
+        <p>
+            <label>이메일</label>
+            <input type="email" name="email" value="{{ account.email }}" required>
+        </p>
+        <p>
+            <label>메모</label>
+            <input type="text" name="memo" value="{{ account.memo }}" required>
+        </p>
+      
+        <button type="submit">수정 완료</button>
+    </form>
+    <p><a href="{% url 'account:account_list' %}">목록으로</a></p>
+</body>
+</html>

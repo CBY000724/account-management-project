@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계정 관리</title>
+    <link rel="stylesheet" href="{% static 'account/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div>
+            <h1>계정 관리</h1>
+            <p>등록한 계정 정보를 한눈에 관리하세요.</p>
+        </div>
+        <a class="add-btn" href="{% url 'account:insert_form' %}">+ 새 계정 등록</a>
+    </header>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>내 계정</h2>
+            <span>{{ accounts|length }}개의 계정</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>번호</th><th>사이트</th><th>아이디</th><th>이메일</th>
+                        <th>메모</th><th>가입일시</th><th>수정일시</th><th>관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for a in accounts %}
+                    <tr>
+                        <td class="number">{{ forloop.counter }}</td>
+                        <td class="service">{{ a.service_name }}</td>
+                        <td>{{ a.username }}</td>
+                        <td>{{ a.email }}</td>
+                        <td>{{ a.memo }}</td>
+                        <td class="date">{{ a.created_at|date:"Y.m.d H:i" }}</td>
+                        <td class="date">{{ a.updated_at|date:"Y.m.d H:i" }}</td>
+                        <td class="actions">
+                            <a class="detail-btn" href="{% url 'account:detail' a.id %}">상세</a>
+                            <a class="edit-btn" href="{% url 'account:edit_form' a.id %}">수정</a>
+                            <form action="{% url 'account:delete' a.id %}" method="post">
+                                {% csrf_token %}
+                                <button class="delete-btn" type="submit"
+                                    onclick="return confirm('정말 삭제하시겠습니까?')">삭제</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="empty">아직 등록된 계정이 없습니다.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

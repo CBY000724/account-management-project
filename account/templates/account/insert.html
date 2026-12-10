@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계정 정보 등록 페이지</title>
+
+    <link rel="stylesheet" href="{% static 'account/style.css' %}">
+</head>
+<body>
+    <p><a href="/">홈으로 이동</a></p>
+    <h2>{{ title|default:"계정 등록 페이지" }}</h2>
+    <div class="box">
+        <form method="post" action="{% url 'account:insert' %}">
+            {% csrf_token %}
+            <input type="text" name="service_name" placeholder="사이트 이름" required><br>
+            <input type="text" name="username" placeholder="아이디" required><br>
+            <input type="email" name="email" placeholder="이메일 (example@domain.com)" required><br>
+            <input type="text" name="memo" placeholder="메모" required><br>
+            <button type="submit">등록하기</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>계정 상세보기</title>
+
+    <link rel="stylesheet" href="{% static 'account/style.css' %}">
+</head>
+<body>
+    <h1>계정 상세보기</h1>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr><th>ID</th><td>{{ account.id }}</td></tr>
+        <tr><th>사이트 이름</th><td>{{ account.service_name }}</td></tr>
+        <tr><th>계정 아이디</th><td>{{ account.username }}</td></tr>
+        <tr><th>이메일</th><td>{{ account.email }}</td></tr>
+        <tr><th>메모</th><td>{{ account.memo }}</td></tr>
+        <tr><th>가입일시</th><td>{{ account.created_at|date:"Y.m.d H:i" }}</td></tr>
+        <tr><th>수정일시</th><td>{{ account.updated_at|date:"Y.m.d H:i" }}</td></tr>
+    </table>
+
+    <p>
+        <a href="{% url 'account:edit_form' account.id %}">수정</a>
+        <a href="{% url 'account:account_list' %}">목록으로</a>
+    </p>
+</body>
+</html>
